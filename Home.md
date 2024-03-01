@@ -1,5 +1,3 @@
-# @hasagi/core
-
 A TypeScript library that makes using the League of Legends client API (LCU) easy.
 
 # Features

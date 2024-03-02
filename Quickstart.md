@@ -3,10 +3,7 @@
 npm install @hasagi/core
 ```
 # Requests
-
-You can use Hasagi to send a request like this
-
-```
+```typescript
 import { HasagiClient } from "@hasagi/core";
 
 const client = new HasagiClient();
@@ -14,7 +11,7 @@ await client.connect();
 const response = await client.request({
     method: "get",
     url: "/lol-summoner/v1/current-summoner"
-});
+}); // Type of response is automatically set from the auto-generated types
 
 console.log(response);
 

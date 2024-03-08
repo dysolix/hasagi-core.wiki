@@ -1,3 +1,4 @@
 - [Quickstart](Quickstart)
 - [HasagiClient](HasagiClient)
   - [Connection](Connection)
+  - [Requests](Requests)

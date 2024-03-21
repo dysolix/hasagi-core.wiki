@@ -1,4 +1,4 @@
-- [Quickstart](Quickstart)
+- [Quickstart](Home)
 - HasagiClient
   - [Connection](Connection)
   - [Requests](Requests)

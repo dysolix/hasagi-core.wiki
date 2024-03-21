@@ -1,1 +1,1 @@
-TODO 😞 , but should be easy to understand by looking at the code or hasagi-extended for examples.
+TODO 😞 , but should be easy to understand by looking at the code or [hasagi-extended](https://github.com/dysolix/hasagi-extended) for examples.

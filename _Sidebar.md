@@ -3,3 +3,4 @@
   - [Connection](Connection)
   - [Requests](Requests)
   - [Events](Events)
+- [Examples](Examples)

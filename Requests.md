@@ -1,6 +1,6 @@
 The request function benefits from Hasagis auto-generated LCU types. You will get auto-complete suggestions in VS Code or similar editors and the requests parameter types as well as the response types will be automatically set.
 
-It has two overloads. One accepts a single parameter of type AxiosConfig with the optional property returnAxiosResponse.
+It has two overloads. One accepts a single parameter of type AxiosConfig with the optional property returnAxiosResponse. This method does not use any types.
 ```typescript
 await client.request({
     method: "get",

@@ -4,4 +4,4 @@
   - [Requests](Requests)
   - [Events](Events)
 - Examples
-  - [How to import runes?](How_to_import_runes)
+  - [How to import runes?](How-to-import-runes%3F)

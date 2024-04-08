@@ -3,5 +3,5 @@
   - [Connection](Connection)
   - [Requests](Requests)
   - [Events](Events)
-- Examples
+- [Examples](Examples)
   - [How to import runes?](How-to-import-runes%3F)

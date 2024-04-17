@@ -1,4 +1,4 @@
-All examples assume that the HasagiClient has already been created and is connected.
+All examples assume that the HasagiClient has already been created and is connected like this.
 ```ts
 import { HasagiClient } from "@hasagi/core";
 

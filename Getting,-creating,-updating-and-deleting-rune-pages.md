@@ -15,10 +15,12 @@ await client.request("post", "/lol-perks/v1/pages", {
 });
 ```
 # Deleting a rune page
+```ts
 await client.request("delete", "/lol-perks/v1/pages/{id}", {
     path: {
         id: "123"
     }
 })
+```
 # Replacing a rune page
-While the is an endpoint that replaces a specific rune page, I wouldn't recommend using it, because it doesn't show the changes in the League client. Instead delete the target rune page by it's id and create a new one.
+While there is an endpoint that replaces a specific rune page, I wouldn't recommend using it, because it doesn't show the changes in the League client. Instead delete the target rune page by it's id and create a new one.

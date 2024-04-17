@@ -5,3 +5,4 @@
   - [Events](Events)
 - [Examples](Examples)
   - [Getting, creating, updating and deleting rune pages](Getting,-creating,-updating-and-deleting-rune-pages)
+  - [Getting custom match data](Getting-custom-match-data)

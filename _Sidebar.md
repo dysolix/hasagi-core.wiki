@@ -4,4 +4,4 @@
   - [Requests](Requests)
   - [Events](Events)
 - [Examples](Examples)
-  - [Getting, creating, updating and deleting rune pages](How-to-import-runes%3F)
+  - [Getting, creating, updating and deleting rune pages](Getting,-creating,-updating-and-deleting-rune-pages)

@@ -13,7 +13,11 @@ const summoner = await client.request("get", "/lol-summoner/v1/alias/lookup", {
 ### Getting a summoner by PUUID or summoner id
 Both endpoints return the same data. It included the summoner id, puuid and Riot ID.
 ```ts
-const summoner = await client.request("get", "/lol-summoner/v1/summoners/{id}", { path: { id: "..." } });
+const summoner = await client.request("get", "/lol-summoner/v1/summoners/{id}", { 
+    path: { id: "..." } // Unencrypted summoner id
+});
 
-const summoner2 = await client.request("get", "/lol-summoner/v2/summoners/puuid/{puuid}", { path: { puuid: "..." } });
+const summoner2 = await client.request("get", "/lol-summoner/v2/summoners/puuid/{puuid}", { 
+    path: { puuid: "..." } // Unencrypted puuid
+});
 ```

@@ -4,7 +4,7 @@
   - [Requests](Requests)
   - [Events](Events)
 - [Examples](Examples)
-  - [Getting information about the local summoner]()
+  - [Getting information about the local summoner](Getting-information-about-the-local-summoner)
   - [Getting, creating, updating and deleting rune pages](Getting,-creating,-updating-and-deleting-rune-pages)
   - [Getting custom match data](Getting-custom-match-data)
   - [Getting all champions, skins and chromas including ownership](Getting-all-(owned)-champions,-skins-and-chromas)

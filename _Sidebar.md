@@ -6,4 +6,4 @@
 - [Examples](Examples)
   - [Getting, creating, updating and deleting rune pages](Getting,-creating,-updating-and-deleting-rune-pages)
   - [Getting custom match data](Getting-custom-match-data)
-  - [Getting all (owned) champions skins and chromas](Getting-all-(owned)-champions,-skins-and-chromas)
+  - [Getting all (owned) champions, skins and chromas](Getting-all-(owned)-champions,-skins-and-chromas)

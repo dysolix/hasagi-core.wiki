@@ -9,4 +9,5 @@
   - [Getting custom match data](Getting-custom-match-data)
   - [Getting Riot IDs and unencrypted ids](Getting-Riot-IDs-and-unencrypted-ids)
   - [Getting all champions, skins and chromas including ownership](Getting-all-(owned)-champions,-skins-and-chromas)
+  - [Creating and managing lobbies](Creating-and-managing-lobbies)
 - [All LCU endpoints and their parameters and responses (Swagger)](https://swagger.dysolix.dev/lcu/)

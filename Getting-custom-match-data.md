@@ -19,3 +19,4 @@ If you want to get all custom game ids of the last 20 matches played you can do 
 const matchHistory = await client.request("get", "/lol-match-history/v1/products/lol/current-summoner/matches");
 const customGameIds = matchHistory.games.games.filter(game => game.gameType === "CUSTOM_GAME").map(game => game.gameId);
 ```
+You could also use the WebSocket events to wait for end of game data and fetch the game if it was a custom match.

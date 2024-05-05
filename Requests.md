@@ -5,7 +5,7 @@ It has two overloads. One accepts a single parameter of type AxiosConfig with th
 await client.request({
     method: "get",
     url: "/lol-summoner/v1/current-summoner"
-}); // This directly returns the data property of the AxiosResponse object
+}); // No types, directly returns the data property of the AxiosResponse object unless returnAxiosResponse is true
 
 await client.request({
     method: "get",

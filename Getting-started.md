@@ -71,3 +71,5 @@ console.log(rankData.queueMap["RANKED_SOLO_5x5"]); // Other keys are RANKED_FLEX
    "wins": 3
 } */
 ```
+### Runes
+TODO

@@ -37,6 +37,37 @@ await client.request("post", "/lol-tft-team-planner/v1/sets/{set}/teams/{team}/c
 ```
 
 ---
+### Import Team
+
+**Endpoint:**
+```
+POST /lol-tft-team-planner/v1/sets/{set}/teams/{team}/import
+```
+
+**Description:**
+Accepts an array of TFT champion IDs to create or overwrite a team in the planner. Overwriting existing teams like this leads to visual bugs in the client.
+
+- **Method:** POST
+- **Path Parameters:**
+  - `{set}`: Set ID, e.g., `TFTSet13`
+  - `{team}`: Team ID. This can be a new or existing team ID. If the team does not exist, a new team will be created with the specified ID.
+
+- **Request Body:**
+  - An array of champion ids, e.g. ["TFT13_Akali", "TFT13_Lux"]
+
+**Example Request:**
+```http
+POST /lol-tft-team-planner/v1/sets/TFTSet13/teams/123456/import
+
+Body:
+[
+  "TFT13_Akali",
+  "TFT13_Lux",
+  "TFT13_Draven"
+]
+```
+
+---
 
 ### Retrieve Clipboard Team Code Information
 

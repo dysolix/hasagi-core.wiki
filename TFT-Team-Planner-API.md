@@ -25,8 +25,15 @@ Adds or removes the specified unit/champion ID to/from the planner at the select
   - `{index}` (optional): Index position in the planner. If omitted, the unit will be created in the first available spot.
 
 **Example Request:**
-```http
-POST /lol-tft-team-planner/v1/sets/TFTSet13/teams/5ccc5aff-dfb1-4cb2-bb9a-e2ef995cfb5c/champions/TFT13_Akali/2
+```ts
+await client.request("post", "/lol-tft-team-planner/v1/sets/{set}/teams/{team}/champions/{championId}/{index}", {
+    path: {
+        set: "TFTSet13",
+        team: "5ccc5aff-dfb1-4cb2-bb9a-e2ef995cfb5c",
+        championId: "TFT13_Akali",
+        index: "2"
+    }
+})
 ```
 
 ---

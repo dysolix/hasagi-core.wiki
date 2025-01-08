@@ -1,22 +1,54 @@
-The request function benefits from Hasagis auto-generated LCU types. You will get auto-complete suggestions in VS Code or similar editors and the requests parameter types as well as the response types will be automatically set.
+# `request` Function Overview
 
-It has two overloads. One accepts a single parameter of type AxiosConfig with the optional property returnAxiosResponse. This method does not use any types.
+The `request` function leverages Hasagi's auto-generated LCU types, providing:
+
+- **Auto-complete suggestions** in editors like VS Code.  
+- Automatic **request parameter types** and **response types**.  
+
+This enhances productivity and ensures type safety while working with APIs.
+
+## Overloads
+
+The `request` function supports two overloads, allowing flexibility depending on your requirements.
+
+### 1. Overload with Method, Path, and Options
+
+This overload uses auto-generated types for the parameters and responses. It takes up to three parameters:
+
+1. **Method**: The HTTP method (e.g., `get`, `put`, `post`).
+2. **Path**: The endpoint URL.
+3. **Options** (optional or required depending on endpoint): Additional request configurations such as the body, path parameters, query parameters and headers
+
+#### Examples
+
 ```typescript
+// Simplified usage: Method and path only
+await client.request("get", "/lol-summoner/v1/current-summoner");
+
+// Including options: The options parameter is required because the endpoint's request body is required
+await client.request("put", "/lol-perks/v1/currentpage", { body: 123 });
+```
+
+### 2. Overload with `AxiosConfig`
+
+This overload accepts a single parameter of type `AxiosConfig` and does not infer any LCU types. It includes an optional property, `returnAxiosResponse`, which determines the behavior of the response:
+
+- **Without `returnAxiosResponse`:** Directly returns the `data` property of the `AxiosResponse` object.
+- **With `returnAxiosResponse: true`:** Returns the full `AxiosResponse` object.
+
+#### Examples
+
+```typescript
+// Default behavior: Returns the data property of the AxiosResponse object
 await client.request({
     method: "get",
     url: "/lol-summoner/v1/current-summoner"
-}); // No types, directly returns the data property of the AxiosResponse object unless returnAxiosResponse is true
+});
 
+// With returnAxiosResponse set to true: Returns the full AxiosResponse object
 await client.request({
     method: "get",
     url: "/lol-summoner/v1/current-summoner",
     returnAxiosResponse: true
-}); // This the returns the full AxiosResponse object
-```
-
-The other one takes either two or three parameters (method, path, options). Depending on what endpoint is called, the options parameter is optional.
-```typescript
-await client.request("get", "/lol-summoner/v1/current-summoner"); // This directly returns the response data.
-
-await client.request("put", "/lol-perks/v1/currentpage", { body: 123 }); // This directly returns the response data
+});
 ```

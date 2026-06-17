@@ -1,14 +1,22 @@
-- [Quickstart](Home)
-- HasagiClient
-  - [Connection](Connection)
-  - [Requests](Requests)
-  - [Events](Events)
-- [Examples](Examples)
-  - [Getting information about the local summoner](Getting-information-about-the-local-summoner)
-  - [Getting, creating, updating and deleting rune pages](Getting,-creating,-updating-and-deleting-rune-pages)
-  - [Getting custom match data](Getting-custom-match-data)
-  - [Getting Riot IDs and unencrypted ids](Getting-Riot-IDs-and-unencrypted-ids)
-  - [Getting all champions, skins and chromas including ownership](Getting-all-(owned)-champions,-skins-and-chromas)
-  - [Creating and managing lobbies](Creating-and-managing-lobbies)
-  - [TFT Team Planner API](TFT-Team-Planner-API)
-- [All LCU endpoints and their parameters and responses (Swagger)](https://swagger.dysolix.dev/lcu/)
+### @hasagi/core
+
+**Getting started**
+- [[Home]]
+- [[Getting Started]]
+
+**Core API**
+- [[Connecting]]
+- [[Requests]]
+- [[Standalone Requests]]
+- [[Events]]
+- [[Polling]]
+
+**Reference**
+- [[Credentials and Discovery]]
+- [[TLS and Certificates]]
+- [[Type System]]
+- [[Error Handling]]
+- [[API Reference]]
+
+**Help**
+- [[Troubleshooting]]

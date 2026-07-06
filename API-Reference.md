@@ -25,15 +25,15 @@ new HasagiClient(options?: { defaultRetryOptions?: Partial<RequestRetryOptions> 
 
 | Member | Returns | Notes |
 |--------|---------|-------|
-| `HasagiClient.getInstance()` | `HasagiClient \| undefined` | The **most recently constructed** instance, or one set via `setInstance`. A convenience global, not a true singleton — constructing another client replaces it. Generic over the event map (defaults to `HasagiCoreEvents`); pass a type argument to type a subclass's events. Pass references explicitly in multi-client apps. |
-| `HasagiClient.setInstance(instance?)` | `void` | Sets what `getInstance()` returns, or releases the global reference when passed `undefined`/`null` so a no-longer-used client can be garbage collected (the static otherwise retains the most recently constructed instance for the process's life, even after `disconnect()`). |
+| `HasagiClient.getInstance()` | `HasagiClient \| undefined` | The **most recently constructed** instance, or one set via `setInstance`. A convenience global, not a true singleton. Generic over the event map (defaults to `HasagiCoreEvents`). |
+| `HasagiClient.setInstance(instance?)` | `void` | Sets what `getInstance()` returns; pass `undefined`/`null` to release the reference so the client can be garbage collected. |
 
 ### Connection
 
 | Method | Description |
 |--------|-------------|
-| `connect(options?): Promise<void>` | Discover credentials, run the readiness check, open the WebSocket. Safe to re-call (clean reconnect) and call concurrently. See [[Connecting]]. |
-| `disconnect(): void` | Close the connection and clear state. No-op if not connected. |
+| `connect(options?): Promise<void>` | Discover credentials, run the readiness check, open the WebSocket. Safe to re-call (clean reconnect); concurrent calls settle with the latest call's outcome. See [[Connecting]]. |
+| `disconnect(): void` | Close the connection and clear state. Cancels an in-flight `connect()`, which rejects with `ConnectionCancelledError`. |
 | `isConnected: boolean` | Whether the client is currently connected. |
 
 ### Connection info
@@ -42,7 +42,7 @@ new HasagiClient(options?: { defaultRetryOptions?: Partial<RequestRetryOptions> 
 |--------|---------|
 | `getPort()` | `number \| null` |
 | `getPassword()` | `string \| null` |
-| `getProcessId()` | `number \| null` (always `null` for the lockfile strategy) |
+| `getProcessId()` | `number \| null` (`null` if unknown, e.g. manual credentials) |
 | `getBasicAuthToken()` | base64 `"riot:{password}"` \| `null` |
 | `getHostWithAuthentication()` | `"riot:<encoded-pw>@127.0.0.1:<port>"` \| `null` |
 
@@ -61,10 +61,10 @@ new HasagiClient(options?: { defaultRetryOptions?: Partial<RequestRetryOptions> 
 | Method | Description |
 |--------|-------------|
 | `addLCUEventListener(listener)` | Register a filtered WebSocket event listener (auto-subscribes). See [[Events]]. |
-| `removeLCUEventListener(listenerOrCallbackOrNameOrPath)` | Remove the first matching listener. Returns `boolean`. |
+| `removeLCUEventListener(listenerOrCallbackOrNameOrPath)` | Remove the first matching listener (object/callback), or all matching listeners (name/path string). Returns `boolean`. |
 | `removeAllLCUEventListeners()` | Remove all listeners. |
-| `subscribeWebSocketEvent(name)` | Manually subscribe to a WebSocket event. |
-| `unsubscribeWebSocketEvent(name)` | Manually unsubscribe. |
+| `subscribeWebSocketEvent(name)` | **Deprecated** (private in v1) — use `addLCUEventListener` with a `name`. |
+| `unsubscribeWebSocketEvent(name)` | **Deprecated** (private in v1) — use `removeLCUEventListener`. |
 
 ### Emitted events ([`HasagiCoreEvents`](#types))
 
@@ -72,6 +72,7 @@ new HasagiClient(options?: { defaultRetryOptions?: Partial<RequestRetryOptions> 
 |-------|---------|------|
 | `connecting` | — | A discovery attempt is starting. |
 | `connection-attempt-failed` | — | A discovery attempt failed (will retry). |
+| `connection-failed` | `unknown` (the error) | `connect()` gave up and is about to reject. |
 | `connected` | — | Fully online. |
 | `disconnected` | — | Connection lost / `disconnect()` called. |
 | `websocket-error` | `Error \| undefined` | Runtime WebSocket error. |
@@ -101,6 +102,7 @@ See [[Error Handling]].
 | Class | Thrown when | Key fields |
 |-------|-------------|-----------|
 | `NotConnectedError` | Request before `connect()` | — |
+| `ConnectionCancelledError` | Pending `connect()` cancelled by `disconnect()` | — |
 | `LCUError` | Non-success status response | `statusCode`, `errorCode`, `implementationDetails` |
 | `RequestError` | No response (transport failure) | `errorCode` |
 
@@ -121,13 +123,13 @@ Exported from the root:
 | `PollOptions<Method, Path>` | Options for `poll()`. See [[Polling]]. |
 | `LCUEventListener<EventName>` | Shape of an event listener. See [[Events]]. |
 | `HasagiCoreEvents` | The emitter event map. |
-| `LCURequestOptionsParameter<Method, Path, Extra?>` | The per-request options tuple type. |
 | `LCUCredentials` | `{ processId?, port, password }`. |
 | `LCUTypes` | Namespace of all generated LCU resource types. See [[Type System]]. |
 
 Endpoint/event helper types (`LCUEndpoints`, `LCUEndpointResponseType`, `LCUEndpointBodyType`,
-`EndpointsWithMethod`, `HttpMethod`, `LCUWebSocketEvents`) are exported from `@hasagi/core/types` — and
-deprecated at the root. See [[Type System]].
+`LCUEndpointParams`, `EndpointsWithMethod`, `HttpMethod`, `LCUWebSocketEvents`, and
+`LCURequestOptionsParameter` — the `...options` tuple of `request`/`poll`, for typing wrapper
+functions) are exported from `@hasagi/core/types` — and deprecated at the root. See [[Type System]].
 
 ## Options shapes
 
@@ -164,6 +166,7 @@ type ConnectionOptions = {
 type PollOptions<Method, Path> = {
   intervalMs: number;
   maxExecutions?: number;
+  signal?: AbortSignal;   // polling stops when it aborts
   onResponse?: (response) => boolean | void | Promise<boolean | void>;
   onDistinctResponse?: (response) => boolean | void | Promise<boolean | void>;
   onError?: (error) => boolean | void | Promise<boolean | void>;

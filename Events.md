@@ -64,25 +64,27 @@ Match a family of resources with a `RegExp`:
 
 ```ts
 client.addLCUEventListener({
-  path: /^\/lol-chat\/v1\/conversations\/.+\/messages$/,
-  callback: (event) => console.log("new chat activity:", event.data),
+  path: /^\/lol-lobby\/v2\/lobby(\/.+)?$/,
+  callback: (event) => console.log("lobby changed:", event.data),
 });
 ```
 
 ## Removing listeners
 
-`removeLCUEventListener` removes the **first** listener matching what you pass — the original object, the
-callback function, an event name, or a path:
+`removeLCUEventListener` accepts the original object, the callback function, an event name, or a path.
+The object and callback forms identify a specific listener and remove the **first** match; a string
+identifies a category and removes **every** listener whose name or path equals it:
 
 ```ts
-client.removeLCUEventListener(listener);        // by the object
-client.removeLCUEventListener(myCallback);      // by callback reference
-client.removeLCUEventListener("OnJsonApiEvent"); // by event name
-client.removeLCUEventListener("/lol-gameflow/v1/gameflow-phase"); // by path
+client.removeLCUEventListener(listener);        // by the object (removes one)
+client.removeLCUEventListener(myCallback);      // by callback reference (removes one)
+client.removeLCUEventListener("OnJsonApiEvent"); // by event name (removes all matching)
+client.removeLCUEventListener("/lol-gameflow/v1/gameflow-phase"); // by path (removes all matching)
 ```
 
-It returns `true` if a listener was removed, `false` otherwise. When no remaining listener subscribes to
-the removed listener's event name, that event is also **unsubscribed** from the WebSocket automatically.
+It returns `true` if at least one listener was removed, `false` otherwise. When no remaining listener
+subscribes to a removed listener's event name, that event is also **unsubscribed** from the WebSocket
+automatically.
 
 Remove everything at once:
 
@@ -109,14 +111,15 @@ client.on("lcu-event", ([opcode, name, payload]) => {
 
 Use this for logging or custom dispatch. For normal filtering, prefer `addLCUEventListener`.
 
-## Manual subscription control
+## Manual subscription control (deprecated)
 
-You rarely need these — `addLCUEventListener` manages subscriptions — but they're available for advanced
-cases (e.g. pre-subscribing before listeners are wired up):
+`subscribeWebSocketEvent(name)` and `unsubscribeWebSocketEvent(name)` are **deprecated and become
+private in v1**. Use `addLCUEventListener` / `removeLCUEventListener` instead — they manage
+subscriptions automatically. To only consume events through the raw `lcu-event` emitter, register a
+listener with a no-op callback:
 
 ```ts
-client.subscribeWebSocketEvent("OnJsonApiEvent");
-client.unsubscribeWebSocketEvent("OnJsonApiEvent");
+client.addLCUEventListener({ name: "OnJsonApiEvent", callback: () => {} });
 ```
 
 Subscriptions made while disconnected are queued and (re-)sent automatically once the socket opens — and

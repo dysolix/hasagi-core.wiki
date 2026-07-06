@@ -60,10 +60,6 @@ not retried). Use `lockfile` or `manual` elsewhere.
 await client.connect(); // authenticationStrategy: "process" is implied
 ```
 
-> If multiple `LeagueClientUx` processes are running (e.g. a second client starting before the first has
-> fully exited), the first one reported by the OS is used. To target a specific client, use `lockfile`
-> or pass `manual` credentials you selected yourself — see [[Credentials and Discovery]].
-
 ### `lockfile`
 
 Reads credentials from the client's `lockfile`. Pass either an absolute path to it, or its raw content.
@@ -127,6 +123,7 @@ your own readiness logic.
 |-------|-----------|
 | `connecting` | A credential-discovery attempt is starting. |
 | `connection-attempt-failed` | A discovery attempt failed and will be retried. |
+| `connection-failed` | `connect()` gave up and is about to reject (e.g. `maxConnectionAttempts` exhausted). Receives the error. |
 | `connected` | The client is fully online (credentials + readiness + socket). |
 | `disconnected` | The connection was lost or `disconnect()` was called. |
 | `websocket-error` | A runtime error occurred on the open WebSocket. |
@@ -146,8 +143,9 @@ There's also a low-level `lcu-event` for *every* WebSocket event — see [[Event
 connection, discovers credentials again, and **re-subscribes your existing event listeners**
 automatically. You don't need to re-add listeners after a reconnect.
 
-It's also safe to call **concurrently** — the latest call wins and any earlier in-flight `connect()`
-bails out without corrupting state.
+It's also safe to call **concurrently** — the latest call wins, and any earlier in-flight `connect()`
+settles with the winning call's outcome. A resolved `connect()` therefore always means the client is
+connected, no matter how many calls raced.
 
 A common pattern is to reconnect when the client disappears (e.g. the user closed and reopened League):
 
@@ -166,8 +164,9 @@ client.on("disconnected", () => {
 client.disconnect();
 ```
 
-Closes the WebSocket, destroys the keep-alive HTTP agent, and clears all per-connection state. It's a
-no-op if the client isn't connected. After disconnecting, requests throw `NotConnectedError` (see
+Closes the WebSocket, destroys the keep-alive HTTP agent, and clears all per-connection state. Calling
+it while a `connect()` is still in flight **cancels that connect** — the pending `connect()` promise
+rejects with `ConnectionCancelledError`. After disconnecting, requests throw `NotConnectedError` (see
 [[Error Handling]]).
 
 ## Connection info getters
@@ -178,7 +177,7 @@ Once connected, these expose the current connection identity:
 client.isConnected;                  // boolean
 client.getPort();                    // number | null
 client.getPassword();                // string | null
-client.getProcessId();               // number | null (always null for the lockfile strategy)
+client.getProcessId();               // number | null (null if unknown, e.g. manual credentials)
 client.getBasicAuthToken();          // base64 "riot:{password}" | null
 client.getHostWithAuthentication();  // "riot:<pw>@127.0.0.1:<port>" | null
 ```
